@@ -4,8 +4,10 @@ RUN apt-get update \
   && apt-get install -y --no-install-recommends curl \
   && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
+RUN mkdir -p /app/data/blobs && chown -R 10001:10001 /app/data
 COPY --chown=10001:10001 --chmod=0444 build/libs/server.jar /app/server.jar
 USER 10001:10001
+ENV DELVERLAB_STORAGE_LOCAL_PATH=/app/data/blobs
 EXPOSE 8080
 HEALTHCHECK --interval=5s --timeout=4s --start-period=30s --retries=12 \
   CMD ["curl", "--fail", "--silent", "--max-time", "3", "http://127.0.0.1:8080/actuator/health/readiness"]

@@ -1,3 +1,6 @@
+server:
+  forward-headers-strategy: framework
+
 spring:
   application:
     name: server
@@ -21,3 +24,7 @@ management:
         readiness:
           include: readinessState,db
           additional-path: "server:/healthz"
+
+delverlab:
+  storage:
+    local-path: ${DELVERLAB_STORAGE_LOCAL_PATH:./data/blobs}
